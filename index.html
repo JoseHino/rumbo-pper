@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rumbo al PPER</title>
-<meta name="description" content="App de estudio no oficial para el examen de Patrón Profesional de Embarcaciones de Recreo (PPER): 19 temas jugables, preguntas oficiales y simulacros.">
+<title>Rumbo al examen</title>
+<meta name="description" content="App de estudio no oficial de las titulaciones náuticas de recreo (PNB, PER, Patrón de Yate, Capitán de Yate y PPER): temas jugables, preguntas oficiales y simulacros.">
 <meta name="theme-color" content="#0B1824" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1824" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rumbo PPER">
+<meta name="apple-mobile-web-app-title" content="Rumbo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -57,6 +57,10 @@ main{flex:1;padding:0 16px 28px}
 .iconbtn:hover{background:var(--surface-2)}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;background:var(--surface);border:1px solid var(--rule);font-family:var(--f-mono);font-size:12px;white-space:nowrap}
 .chip.clock{font-size:14px;font-weight:500}
+.ccrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ccrow .chip{cursor:pointer;color:var(--ink);font-size:12.5px;padding:6px 10px}
+.ccrow .chip.on{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.ccrow .chip.on .muted{color:inherit;opacity:.8}
 .chip.clock.low{color:var(--bad);border-color:var(--bad)}
 .tabs{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;border:0;background:transparent;color:var(--ink-3);font-size:11px;font-weight:600;letter-spacing:.01em}
@@ -147,6 +151,8 @@ main{flex:1;padding:0 16px 28px}
 .tip svg{flex:none;width:24px;height:16px;margin-top:3px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .lcard.list+.lcard.list{margin-top:12px}
 .q{margin:6px 0 16px;font-size:17px;line-height:1.5;font-weight:550}
+.qfig{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.qfig img{max-width:100%;max-height:240px;border-radius:8px;background:#fff;padding:4px;border:1px solid var(--rule)}
 .qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;margin:0 0 10px;padding:13px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);text-align:left;line-height:1.42;transition:border-color .15s,background .15s}
 .opt .l{flex:none;width:28px;height:28px;margin-top:-2px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);font-family:var(--f-mono);font-size:13px}
@@ -473,6 +479,22 @@ mark{background:rgba(255,107,26,.22);color:inherit;border-radius:2px;padding:0 1
 @media (min-width:900px){.tour{left:auto;right:32px;bottom:32px;transform:none}}
 .foco{position:relative;z-index:30;outline:3px solid var(--signal)!important;outline-offset:4px;border-radius:6px}
 
+/* ===== Cursos: chip del curso en la cabecera, catálogo y tabla de unidades del examen ===== */
+.cursochip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:600 12px/1 var(--f-mono);letter-spacing:.04em;cursor:pointer;opacity:.9}
+.cursochip span{font-size:9px;opacity:.7}
+.cursochip:hover{opacity:1}
+.cursos{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.curso{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+.curso.on{border-color:var(--magenta);box-shadow:inset 3px 0 0 var(--magenta)}
+.curso .sig{flex:none;width:52px;font:600 15px/1 var(--f-mono);color:var(--magenta)}
+.curso .grow{display:flex;flex-direction:column;gap:2px;min-width:0}
+.curso .btn{flex:none;padding:8px 14px}
+.auth .cursos{text-align:left}
+table.ut{width:100%;margin:12px 0 0;border-collapse:collapse;font-size:13px}
+table.ut th,table.ut td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left}
+table.ut th{font:500 11px/1.2 var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+table.ut td:nth-child(n+2),table.ut th:nth-child(n+2){text-align:right;font-family:var(--f-mono)}
+
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)}</style>
 </head>
@@ -483,7 +505,7 @@ mark{background:rgba(255,107,26,.22);color:inherit;border-radius:2px;padding:0 1
 <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.PPER_WEB = true; window.PPER_SUPA = {"url":"https://fcmestnnsmfkatrjfayf.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjbWVzdG5uc21ma2F0cmpmYXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NTQyMDYsImV4cCI6MjExMTAzMDIwNn0.2h775Xg7dxfaylb6t_dItn-nNj7wKCxgBqWCHkJRO4w"};</script>
+<script>window.PPER_WEB = true; window.PPER_SUPA = {"url":"https://fcmestnnsmfkatrjfayf.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjbWVzdG5uc21ma2F0cmpmYXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NTQyMDYsImV4cCI6MjExMTAzMDIwNn0.2h775Xg7dxfaylb6t_dItn-nNj7wKCxgBqWCHkJRO4w"}; window.CURSOS_WEB = [{"id":"pnb","siglas":"PNB","nombre":"Patrón para Navegación Básica","desc":"Motor y vela hasta 8 m, a 5 millas de un puerto.","estado":"preparacion","siguiente":"per"},{"id":"per","siglas":"PER","nombre":"Patrón de Embarcaciones de Recreo","desc":"Hasta 15 m y 12 millas de la costa.","estado":"preparacion","siguiente":"py"},{"id":"py","siglas":"PY","nombre":"Patrón de Yate","desc":"Hasta 24 m y 150 millas de la costa.","estado":"preparacion","siguiente":"cy"},{"id":"cy","siglas":"CY","nombre":"Capitán de Yate","desc":"Hasta 24 m y sin límite de distancia.","estado":"preparacion","siguiente":"pper"},{"id":"pper","siglas":"PPER","nombre":"Patrón Profesional de Embarcaciones de Recreo","desc":"Para trabajar como patrón de recreo. Requiere Capitán de Yate.","estado":"activo"}];</script>
 <script type="text/plain" id="pper-app">
 "use strict";
 /* ===== Banderas del Código Internacional de Señales (A–S) e iconos ===== */
@@ -562,7 +584,9 @@ const ICONS = {
 
 /* ===== Núcleo: datos, progreso, almacenamiento, navegación ===== */
 const DATA = window.PPER_DATA || JSON.parse(document.getElementById('pper-data').textContent);
+const CURSO = DATA.curso || { id: 'pper', siglas: 'PPER', app: 'Rumbo al PPER' };
 const EXAM = DATA.exam;
+const NT = () => TOPICS.length;
 const TOPICS = DATA.topics;
 const TOPIC = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const QUESTIONS = DATA.questions.map(q => Object.assign({}, q, { q: q.q.trim(), o: q.o.map(s => s.trim()) }));
@@ -576,9 +600,9 @@ const STAGES = [
   { k: 'cloze', name: 'Cifras clave', sub: 'Plazos, importes y distancias' },
   { k: 'exam', name: 'Examen del tema', sub: 'Preguntas oficiales y de práctica' },
 ];
-const RANKS = [[0, 'Grumete'], [150, 'Marinero'], [400, 'Timonel'], [800, 'Contramaestre'], [1400, 'Patrón'], [2000, 'Capitán'], [2500, 'Patrón Profesional']];
+const RANKS = CURSO.ranks || [[0, 'Grumete'], [150, 'Marinero'], [400, 'Timonel'], [800, 'Contramaestre'], [1400, 'Patrón'], [2000, 'Capitán'], [2500, 'Patrón Profesional']];
 const XP = { card: 2, tf: 5, pairSet: 20, cloze: 6, quiz: 10, sim: 12, rev: 8, firstPass: 50, threeStars: 100, simPass: 150 };
-const GOAL = { miles: 2500, days: 50, trips: 5, dayMiles: 50 };
+const GOAL = CURSO.goal || { miles: 2500, days: 50, trips: 5, dayMiles: 50 };
 const LEITNER_DAYS = [0, 0, 1, 3, 7, 16];
 
 /* --- utilidades --- */
@@ -595,7 +619,18 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 const AVISO = { derogada: ['!', 'Puede que ya no valga'], ojo: ['i', 'Norma cambiada'], fuera: ['–', 'Fuera del temario 2026'] };
 function avisoHtml(q) { if (!q || !q.av) return ''; const [ic, tt] = AVISO[q.av.n] || AVISO.ojo; return `<div class="aviso ${q.av.n}" role="note"><span class="ic" aria-hidden="true">${ic}</span><span><b>${tt}.</b> ${esc(q.av.x)}</span></div>`; }
 const avCls = q => (q && q.av ? ' av-' + q.av.n : '');
-function present(q, keepOrder) { const order = keepOrder ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]); return { q, order, ans: order.indexOf(q.a), pick: null }; }
+function present(q, keepOrder) {
+  const order = keepOrder ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]);
+  const it = { q, order, ans: order.indexOf(q.a), pick: null };
+  if (!q.validas) return it;
+  // la corrección oficial dio por buenas varias respuestas: elegir cualquiera de ellas cuenta como la buena
+  const alt = q.validas.map(i => order.indexOf(i));
+  let pk = null;
+  Object.defineProperty(it, 'pick', { enumerable: true, get: () => pk, set: v => { pk = v != null && alt.includes(+v) ? it.ans : v; } });
+  return it;
+}
+// figuras del examen original (balizas, luces, partes del barco…)
+function figHtml(q) { return q && q.fig && q.fig.length ? `<div class="qfig">${q.fig.map((src, i) => `<img src="${src}" alt="Figura ${q.fig.length > 1 ? i + 1 + ' ' : ''}de la pregunta" loading="lazy">`).join('')}</div>` : ''; }
 function starsFor(p) { return p >= 100 ? 3 : p >= 80 ? 2 : p >= 60 ? 1 : 0; }
 function starsHtml(n, max = 3) { let s = ''; for (let i = 0; i < max; i++) s += `<i class="${i < n ? 'on' : ''}">★</i>`; return `<span class="stars" aria-label="${n} de ${max} estrellas">${s}</span>`; }
 function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sin vibración */ } }
@@ -624,7 +659,19 @@ const stagesDone = t => STAGES.filter(s => stageDone(t, s.k)).length;
 function nextTopic() { const t = TOPICS.find(x => !topicPassed(x.id)); return t ? t.id : null; }
 function nextStage(t) { const s = STAGES.find(x => !stageDone(t, x.k)); return s ? s.k : null; }
 function seaDays() { return Object.values(P.days).filter(v => v >= GOAL.dayMiles).length; }
-function trips() { return P.sims.filter(s => s.s >= EXAM.pass).length; }
+function trips() { return P.sims.filter(simApto).length; }
+const simApto = s => (s.ap != null ? !!s.ap : s.s >= EXAM.pass);
+/* aprobado del examen: aciertos mínimos y, si el curso los tiene, fallos máximos por unidad (balizamiento, reglamento…) */
+function examApto(items) {
+  const ok = items.filter(it => it.pick === it.ans).length;
+  const lim = (EXAM.limits || []).map(l => {
+    const its = items.filter(it => l.ts.includes(it.q.t));
+    const mal = its.filter(it => it.pick !== it.ans).length;
+    return { n: l.n, max: l.max, mal, total: its.length, ok: mal <= l.max };
+  }).filter(l => l.total);
+  return { ok, ap: ok >= EXAM.pass && lim.every(l => l.ok), lim };
+}
+const pctPass = () => pct(EXAM.pass, EXAM.questions);
 function streak() {
   const act = new Set(Object.keys(P.days).filter(k => P.days[k] > 0).map(keyToNum));
   let d = today(); if (!act.has(d)) d--;
@@ -661,13 +708,13 @@ const BADGES = [
   { k: 'nomob', f: 'O', n: 'Nadie al agua', d: 'Babor o estribor sin perder un aro.' },
   { k: 'knot', f: 'K', n: 'Nudo perfecto', d: 'Amarres sin un solo fallo.' },
   { k: 'stars3', f: 'Q', n: 'Tres estrellas', d: 'Un 100 % en un examen de tema.' },
-  { k: 'trip', f: 'H', n: 'Travesía de altura', d: 'Aprueba un simulacro de 30.' },
+  { k: 'trip', f: 'H', n: 'Travesía de altura', d: `Aprueba un simulacro de ${EXAM.questions}.` },
   { k: 'real', f: 'B', n: 'Prueba real', d: 'Aprueba un examen oficial de convocatoria.' },
   { k: 'streak7', f: 'G', n: 'Siete días seguidos', d: 'Una racha de 7 días.' },
   { k: 'review50', f: 'R', n: 'Repaso constante', d: '50 respuestas en Repaso.' },
-  { k: 'half', f: 'D', n: 'Medio camino', d: 'Aprueba 10 temas.' },
-  { k: 'all', f: 'A', n: 'Vuelta completa', d: 'Aprueba los 19 temas.' },
-  { k: 'pper', f: 'S', n: 'Registro completo', d: '2.500 millas, 50 días de mar y 5 travesías.' },
+  { k: 'half', f: 'D', n: 'Medio camino', d: `Aprueba ${Math.ceil(NT() / 2)} temas.` },
+  { k: 'all', f: 'A', n: 'Vuelta completa', d: `Aprueba los ${NT()} temas.` },
+  { k: 'pper', f: 'S', n: 'Registro completo', d: `${nf(GOAL.miles)} millas, ${GOAL.days} días de mar y ${GOAL.trips} travesías.` },
 ];
 function award(k) {
   if (P.badges[k]) return;
@@ -678,8 +725,8 @@ function award(k) {
 }
 function checkBadges() {
   const passed = TOPICS.filter(t => topicPassed(t.id)).length;
-  if (passed >= 10) award('half');
-  if (passed >= 19) award('all');
+  if (NT() && passed >= Math.ceil(NT() / 2)) award('half');
+  if (NT() && passed >= NT()) award('all');
   if (streak() >= 7) award('streak7');
   if (P.st.rev >= 50) award('review50');
   if (P.xp >= GOAL.miles && seaDays() >= GOAL.days && trips() >= GOAL.trips) award('pper');
@@ -687,7 +734,7 @@ function checkBadges() {
 
 /* --- almacenamiento: tu cuenta (db privada) con copia local --- */
 const Store = {
-  K: 'rumbo-pper-v1', ref: null, mode: 'local', writing: false, dirty: false, timer: null,
+  K: CURSO.storeKey || 'rumbo-' + CURSO.id + '-v1', ref: null, mode: 'local', writing: false, dirty: false, timer: null,
   loadLocal() { try { return JSON.parse(localStorage.getItem(this.K) || 'null'); } catch (e) { return null; } },
   saveLocal() { try { localStorage.setItem(this.K, JSON.stringify(P)); } catch (e) { /* sin almacenamiento local */ } },
   async connect() {
@@ -776,9 +823,10 @@ function go(v, p = {}) { leave(() => { clearTimers(); S = {}; NAV.stack.push({ v
 function swap(v, p = {}) { clearTimers(); S = {}; NAV.stack[NAV.stack.length - 1] = { v, p }; render(true); }
 function back() { leave(() => { clearTimers(); S = {}; if (NAV.stack.length > 1) NAV.stack.pop(); render(true); }); }
 function tab(v) { leave(() => { clearTimers(); S = {}; NAV.stack = [{ v, p: {} }]; render(true); }); }
-const TABS = [['home', 'Ruta', 'route'], ['claves', 'Claves', 'key'], ['review', 'Repaso', 'review'], ['simMenu', 'Simulacro', 'sim'], ['log', 'Bitácora', 'log'], ['info', 'Examen', 'info']];
+const TABS = [['home', 'Ruta', 'route'], ['claves', 'Claves', 'key'], ['review', 'Repaso', 'review'], ['simMenu', 'Simulacro', 'sim'], ['log', 'Bitácora', 'log'], ['info', 'Examen', 'info']]
+  .filter(t => t[0] !== 'claves' || (DATA.claves && DATA.claves.length));
 function tabOf(v, p) { const t = VIEWS[v] && VIEWS[v].tab; return (typeof t === 'function' ? t(p || {}) : t) || v; }
-function topChip() { return S.clock ? `<span class="chip clock" id="clock">${S.clock}</span>` : `<span class="chip" id="xpchip" title="Nota estimada sobre 30">${chipTxt()}</span>`; }
+function topChip() { return S.clock ? `<span class="chip clock" id="clock">${S.clock}</span>` : `<span class="chip" id="xpchip" title="Nota estimada sobre ${EXAM.questions}">${chipTxt()}</span>`; }
 function updateTopChip() { const c = document.getElementById('xpchip'); if (c) c.textContent = chipTxt(); }
 function render(scrollTop) {
   const c = cur();
@@ -787,7 +835,7 @@ function render(scrollTop) {
   const title = typeof V.title === 'function' ? V.title(c.p) : V.title;
   document.getElementById('top').innerHTML =
     (NAV.stack.length > 1 ? `<button class="iconbtn" data-act="back" aria-label="Volver">${ICONS.back}</button>` : '') +
-    `<h1>${esc(title)}</h1>` + (NAV.stack.length === 1 && c.v !== 'buscar' ? `<button class="iconbtn" id="buscar" data-act="go" data-v="buscar" aria-label="Buscar en el temario">${ICONS.search}</button>` : '') + topChip();
+    (NAV.stack.length === 1 && window.CURSOS_WEB ? `<button class="cursochip" data-act="go" data-v="cursos" aria-label="Cambiar de curso">${esc(CURSO.siglas)}<span aria-hidden="true">▾</span></button>` : '') + `<h1>${esc(title)}</h1>` + (NAV.stack.length === 1 && c.v !== 'buscar' ? `<button class="iconbtn" id="buscar" data-act="go" data-v="buscar" aria-label="Buscar en el temario">${ICONS.search}</button>` : '') + topChip();
   document.getElementById('view').innerHTML = html;
   const due = dueIds().length;
   const on = tabOf(c.v, c.p);
@@ -835,32 +883,12 @@ document.addEventListener('click', e => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && Store.timer) Store.flush(); });
 
 /* ===== Ruta, tema y lección ===== */
-const BOE_LINKS = {
-  1: [['TRLPEMM (RDL 2/2011)', 'BOE-A-2011-16467']],
-  2: [['Ley 14/2014 de Navegación Marítima', 'BOE-A-2014-7877']],
-  3: [['TRLPEMM', 'BOE-A-2011-16467'], ['RD 253/2024', 'BOE-A-2024-4865'], ['RD 1009/2023', 'BOE-A-2023-24842']],
-  4: [['TRLPEMM', 'BOE-A-2011-16467'], ['RD 638/2007', 'BOE-A-2007-10951']],
-  5: [['RD 186/2023', 'BOE-A-2023-7410']],
-  6: [['RD 210/2004', 'BOE-A-2004-2752'], ['RD 1837/2000', 'BOE-A-2000-21432']],
-  7: [['RD 62/2008', 'BOE-A-2008-2112']],
-  8: [['RD 1435/2010', 'BOE-A-2010-17038'], ['RD 685/2010', 'BOE-A-2010-9713']],
-  9: [['RD 607/1999', 'BOE-A-1999-9655']],
-  10: [['RD 875/2014', 'BOE-A-2014-10344'], ['RD 269/2022', 'BOE-A-2022-6047']],
-  11: [['RD 1434/1999', 'BOE-A-1999-18663']],
-  12: [['RD 339/2021', 'BOE-A-2021-8268']],
-  13: [['RD 98/2016', 'BOE-A-2016-2578']],
-  14: [['TRLPEMM (SASEMAR)', 'BOE-A-2011-16467']],
-  15: [['Ley 14/2014 de Navegación Marítima', 'BOE-A-2014-7877']],
-  16: [['Código Civil', 'BOE-A-1889-4763']],
-  17: [['RD 128/2022', 'BOE-A-2022-2465']],
-  18: [['MARPOL, anexo V revisado', 'BOE-A-2012-14852', 'doc']],
-  19: [['RD 1185/2006', 'BOE-A-2006-18968']],
-};
-const boeUrl = (id, kind) => `https://www.boe.es/buscar/${kind === 'doc' ? 'doc' : 'act'}.php?id=${id}`;
+const BOE_LINKS = CURSO.boe || {};
+const boeUrl = (id, kind) => (/^https:/.test(id) ? id : `https://www.boe.es/buscar/${kind === 'doc' ? 'doc' : 'act'}.php?id=${id}`);
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
 VIEWS.home = {
-  title: 'Rumbo al PPER',
+  title: () => CURSO.app,
   render() {
     const dte = keyToNum(EXAM.date) - today();
     const r = rankOf(P.xp);
@@ -872,8 +900,8 @@ VIEWS.home = {
     const longDate = fmtDate(EXAM.date, { weekday: 'long', day: 'numeric', month: 'long' });
     let count;
     if (EXAM.approx && dte > 1) count = `<span class="n">≈${dte}</span><span class="t">días para el próximo examen<br><b>${fmtDate(EXAM.date, { month: 'long', year: 'numeric' })}</b> · fecha aproximada</span>`;
-    else if (dte > 1) count = `<span class="n">${dte}</span><span class="t">días para el examen<br><b>${longDate}</b> · Madrid</span>`;
-    else if (dte === 1) count = `<span class="n">1</span><span class="t">día: el examen es <b>mañana</b><br>${longDate} · Madrid</span>`;
+    else if (dte > 1) count = `<span class="n">${dte}</span><span class="t">días para el examen<br><b>${longDate}</b>${CURSO.lugar ? ' · ' + esc(CURSO.lugar) : ''}</span>`;
+    else if (dte === 1) count = `<span class="n">1</span><span class="t">día: el examen es <b>mañana</b><br>${longDate}${CURSO.lugar ? ' · ' + esc(CURSO.lugar) : ''}</span>`;
     else if (dte === 0) count = `<span class="n">0</span><span class="t"><b>Hoy es el examen.</b><br>Buen viento y mar llana.</span>`;
     else count = `<span class="t"><b>La convocatoria del ${longDate} ya pasó.</b><br>Sigue entrenando para la próxima.</span>`;
     let enrol = '';
@@ -890,7 +918,7 @@ VIEWS.home = {
   ${enrol ? `<p class="small" style="margin:10px 0 0">${enrol}</p>` : ''}
   <div class="logbook">
     <div id="nota"><span class="k">Nota estimada</span><div class="v">≈ ${ne.v} <small>/ ${EXAM.questions}</small></div><div class="bar nota"><i style="width:${w(ne.x, EXAM.questions)}%"></i><b style="left:${pct(EXAM.pass, EXAM.questions)}%" title="Aprobado"></b></div></div>
-    <div><span class="k">Temas aprobados</span><div class="v">${passed} <small>/ 19</small></div><div class="bar"><i style="width:${w(passed, 19)}%"></i></div></div>
+    <div><span class="k">Temas aprobados</span><div class="v">${passed} <small>/ ${NT()}</small></div><div class="bar"><i style="width:${w(passed, NT())}%"></i></div></div>
     <div><span class="k">Racha</span><div class="v">${st} <small>${st === 1 ? 'día' : 'días'}</small></div><div class="bar"><i style="width:${w(st, 7)}%"></i></div></div>
   </div>
   <div class="rank"><span class="muted small grow">${notaTexto(ne)}</span></div>
@@ -902,10 +930,10 @@ ${restanPanel()}
 <div class="quick">
   <button data-act="continue"><b>Seguir la ruta</b><span>${cont}</span></button>
   <button data-act="tab" data-v="review"><b>Test por temas</b><span>Solo preguntas oficiales</span></button>
-  <button data-act="tab" data-v="claves"><b>Lo que más cae</b><span>Pregunta a pregunta del examen</span></button>
+  ${TABS.some(t => t[0] === 'claves') ? '<button data-act="tab" data-v="claves"><b>Lo que más cae</b><span>Pregunta a pregunta del examen</span></button>' : '<button data-act="go" data-v="nivel"><b>Prueba de nivel</b><span>Una pregunta oficial por tema</span></button>'}
   <button data-act="tab" data-v="simMenu"><b>Exámenes oficiales</b><span>${DATA.replicas.length} convocatorias completas</span></button>
 </div>
-<div class="label">La ruta · ${passed}/19 temas aprobados</div>
+<div class="label">La ruta · ${passed}/${NT()} temas aprobados</div>
 <nav class="route" aria-label="Temas">
 ${TOPICS.map(t => {
   const L = LETTERS[t.id - 1];
@@ -917,7 +945,7 @@ ${TOPICS.map(t => {
     <span class="chev" aria-hidden="true">›</span></button>`;
 }).join('')}
 </nav>
-<p class="foot">Contenidos según el temario del BOE de 20-7-2026 y la normativa vigente.<br>Preguntas oficiales: ${DATA.replicas.length} exámenes de la DGMM, de octubre de 2017 a noviembre de 2026.</p>`;
+<p class="foot">${(CURSO.pie || '').replace('{n}', DATA.replicas.length)}</p>`;
   },
 };
 ACT.continue = () => {
@@ -935,10 +963,10 @@ function introPanel() {
   if ((P.intro || 0) >= 2) return '';
   return `<div class="panel" style="margin-top:16px"><b style="font-size:17px">Cómo se navega esta app</b>
 <ul class="prose small" style="margin:8px 0 0;padding-left:18px">
-<li><b>Ruta:</b> los <b>19 temas</b> del examen, cada uno con su bandera del Código de Señales. Cada tema tiene <b>5 etapas</b>: fichas, verdadero o falso contra el reloj, parejas, cifras clave y un examen. Se aprueba con un 60 %.</li>
-<li><b>Claves:</b> qué cae en cada número de pregunta del examen, los datos que más se repiten y las preguntas que ya han salido varias veces. Empieza por aquí si vas con poco tiempo.</li>
+<li><b>Ruta:</b> los <b>${NT()} temas</b> del examen, cada uno con su bandera del Código de Señales. Cada tema tiene <b>5 etapas</b>: fichas, verdadero o falso contra el reloj, parejas, cifras clave y un examen. Se aprueba con un 60 %.</li>
+${TABS.some(t => t[0] === 'claves') ? `<li><b>Claves:</b> qué cae en cada número de pregunta del examen, los datos que más se repiten y las preguntas que ya han salido varias veces. Empieza por aquí si vas con poco tiempo.</li>` : ''}
 <li><b>Repaso:</b> un test por tema, solo con preguntas oficiales vigentes.</li>
-<li><b>Simulacro:</b> los exámenes oficiales completos, de 2017 a noviembre de 2026, con su tiempo y su corrección.</li>
+<li><b>Simulacro:</b> los exámenes oficiales completos, ${esc(CURSO.oficialesTxt || '')}, con su tiempo y su corrección.</li>
 <li><b>Bitácora:</b> tu progreso. Lo que aciertas suma <b>millas</b>; un día con 50 o más es un <b>día de mar</b> y cada examen aprobado, una <b>travesía</b>.</li>
 <li><b>Examen:</b> fecha de la próxima convocatoria, cómo es la prueba y dónde consultar las novedades.</li>
 </ul>
@@ -954,7 +982,7 @@ VIEWS.topic = {
     const pool = BYT[p.t] || [];
     const of = pool.filter(q => q.src === 'oficial').length;
     const links = (BOE_LINKS[p.t] || []).map(([n, id, k]) => ext(boeUrl(id, k), esc(n))).join(' · ');
-    const nextT = p.t < 19 ? p.t + 1 : null;
+    const nextT = TOPIC[p.t + 1] ? p.t + 1 : null;
     return `
 <div class="thead"><div class="flag">${topicFlag(p.t)}</div><div class="grow"><h2>${esc(t.title)}</h2><div class="law">${esc(t.law)}</div></div></div>
 <p class="signal"><b>${FLAG_INFO[L][0]}</b> en el Código de Señales: «${FLAG_INFO[L][1]}»</p>
@@ -963,8 +991,8 @@ ${t.update ? `<div class="notice"><b>Aviso a los navegantes</b>${t.update}</div>
 <dl class="dl small">
   <dt>Entra</dt><dd style="font-weight:500">${t.scope}</dd>
   <dt>Material</dt><dd style="font-weight:500">${t.cards.length} fichas · ${of} preguntas oficiales · ${pool.length - of} de práctica</dd>
-  <dt>En el examen</dt><dd style="font-weight:500">${plural(t.weight, 'pregunta', 'preguntas')} de 30 (según las convocatorias publicadas)</dd>
-  <dt>BOE</dt><dd style="font-weight:500">${links}</dd>
+  <dt>En el examen</dt><dd style="font-weight:500">${plural(t.weight, 'pregunta', 'preguntas')} de ${EXAM.questions}${t.ut ? ` (${esc(t.ut)})` : ' (según las convocatorias publicadas)'}</dd>
+  ${links ? `<dt>BOE</dt><dd style="font-weight:500">${links}</dd>` : ''}
 </dl>
 <div class="label">Etapas</div>
 ${STAGES.map((s, i) => stageBtn(p.t, s, i)).join('')}
@@ -1285,7 +1313,7 @@ function learnQuiz() {
   return `
 <div class="prog"><span>${S.i + 1}/${S.items.length}</span><div class="bar"><i style="width:${pct(S.i + (done ? 1 : 0), S.items.length)}%"></i></div><span>${S.ok} ✓</span></div>
 <div class="qmeta">${qTag(it.q)}<span class="tag off">Tema ${it.q.t}</span></div>
-${avisoHtml(it.q)}<p class="q">${esc(it.q.q)}</p>
+${avisoHtml(it.q)}<p class="q">${esc(it.q.q)}</p>${figHtml(it.q)}
 ${it.order.map((_, j) => optBtn(it, j, 'qAns', done)).join('')}
 ${done ? `<div class="fb ${ok ? '' : 'bad'}" id="fb" aria-live="polite"><span class="h">${ok ? 'Correcto' : `Incorrecto · la buena es la ${'ABCD'[it.ans]}`}</span>${it.q.e || ''}${qTools(it.q)}</div>
 <button class="btn wide" style="margin-top:12px" data-act="qNext">${S.i >= S.items.length - 1 ? 'Ver resultado' : 'Siguiente'}</button>` : ''}`;
@@ -1320,7 +1348,7 @@ ACT.qNext = () => {
 function quizReview(items) {
   const bad = items.filter(it => it.pick !== it.ans);
   if (!bad.length) return '';
-  return `<div class="label">Repasa tus fallos</div>` + bad.map(it => `<div class="panel"><div class="qmeta" style="margin-top:0">${qTag(it.q)}</div>${avisoHtml(it.q)}<p class="q" style="font-size:15.5px">${esc(it.q.q)}</p>
+  return `<div class="label">Repasa tus fallos</div>` + bad.map(it => `<div class="panel"><div class="qmeta" style="margin-top:0">${qTag(it.q)}</div>${avisoHtml(it.q)}<p class="q" style="font-size:15.5px">${esc(it.q.q)}</p>${figHtml(it.q)}
 <p class="small" style="margin:0 0 6px">${it.pick != null ? `<span style="color:var(--bad)">Tu respuesta: ${esc(it.q.o[it.order[it.pick]])}</span><br>` : '<span class="muted">Sin responder</span><br>'}<span style="color:var(--ok)"><b>Correcta: ${esc(it.q.o[it.q.a])}</b></span></p>
 <div class="small muted">${it.q.e || ''}</div>${qTools(it.q)}</div>`).join('');
 }
@@ -1356,13 +1384,13 @@ function examFinish(t) {
 }
 function examEnd(t) {
   const sc = S.score, pass = sc >= 60;
-  const nextT = t < 19 ? t + 1 : null;
+  const nextT = TOPIC[t + 1] ? t + 1 : null;
   return `<div class="result"><div class="flag pop">${topicFlag(t)}</div>
 <h2>${pass ? (S.st === 3 ? 'Examen perfecto' : 'Tema aprobado') : 'Todavía no'}</h2>
 <div class="big">${S.ok}<small>/${S.items.length}</small></div>
 <div class="stars" style="margin-top:6px">${starsHtml(S.st)}</div>
 <span class="verdict ${pass ? 'ok' : 'bad'}">${sc} %</span>
-<p class="muted">${pass ? 'Más del 60 %, como en el examen real.' : 'Necesitas un 60 % (18 de 30 en el examen real). Repasa los fallos y vuelve a intentarlo.'}</p></div>
+<p class="muted">${pass ? 'Más del 60 %, como en el examen real.' : `Necesitas un 60 % (${EXAM.pass} de ${EXAM.questions} en el examen real). Repasa los fallos y vuelve a intentarlo.`}</p></div>
 ${quizReview(S.items)}
 <div class="stack" style="margin-top:16px">${pass && nextT ? `<button class="btn wide" data-act="topicJump" data-t="${nextT}">Siguiente tema: ${esc(TOPIC[nextT].title)}</button>` : ''}
 ${pass && !nextT ? '<button class="btn wide" data-act="tab" data-v="simMenu">Haz un examen oficial completo</button>' : ''}
@@ -1390,6 +1418,7 @@ function buildSim(conv) {
   }
   return items;
 }
+function simDone(conv) { return P.sims.some(x => x.m === conv && simApto(x)); }
 function simBest(conv) {
   const s = P.sims.filter(x => x.m === conv);
   return s.length ? Math.max(...s.map(x => x.s)) : null;
@@ -1399,14 +1428,28 @@ VIEWS.simMenu = {
   title: 'Simulacro',
   render() {
     const hist = P.sims.slice(-10).reverse();
+    // cursos con exámenes de varias comunidades: se elige la comunidad y se agrupan por año
+    const ccs = [...new Set(DATA.replicas.map(r => r.ccaa).filter(Boolean))];
+    let reps = DATA.replicas, filtro = '';
+    if (ccs.length > 1) {
+      const nom = c => (DATA.replicas.find(r => r.ccaa === c) || {}).ccaaNombre || c;
+      const cur = ccs.includes(P.ccaa) ? P.ccaa : null;
+      const orden = ccs.slice().sort((a, b) => nom(a).localeCompare(nom(b), 'es'));
+      filtro = `<p class="small muted" style="margin:4px 0 8px">${cur ? 'Comunidad donde te examinas:' : 'Elige dónde te vas a examinar: cada comunidad pone sus propios exámenes.'}</p>
+<div class="ccrow" role="group" aria-label="Comunidad">${orden.map(c => `<button class="chip${c === cur ? ' on' : ''}" data-act="simCcaa" data-k="${c}" aria-pressed="${c === cur}">${esc(nom(c))} <span class="muted">${DATA.replicas.filter(r => r.ccaa === c).length}</span></button>`).join('')}</div>`;
+      reps = cur ? DATA.replicas.filter(r => r.ccaa === cur).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))) : [];
+    }
+    let anio = null;
     return `
-<div class="label" style="margin-top:16px">Exámenes oficiales</div>
-${DATA.replicas.map(r => {
+<div class="label" style="margin-top:16px">Exámenes oficiales</div>${filtro}
+${reps.map(r => {
+  const y = r.fecha ? String(r.fecha).slice(0, 4) : null;
+  const cab = y && y !== anio ? `<div class="label small">${(anio = y)}</div>` : '';
   const b = simBest(r.conv);
-  return `<button class="stage ${b != null && b >= EXAM.pass ? 'done' : ''}" data-act="go" data-v="sim" data-c="${r.conv}"><span class="n" style="font-size:12px;font-style:normal;font-family:var(--f-mono)">${b != null && b >= EXAM.pass ? '✓' : r.name.slice(0, 3)}</span><span class="grow"><b>${esc(r.name)}</b><span class="s">Test 0${r.test || 1} · ${r.ids.length} preguntas${r.ids.length < 30 ? ' (sin las anuladas)' : ''}${(n => n ? ` · <span class="avc">${n} con aviso</span>` : '')(r.ids.filter(id => QBY[id] && QBY[id].av && QBY[id].av.n !== 'fuera').length)}${b != null ? ` · mejor ${b}/${r.ids.length}` : ''}</span></span><span class="muted" aria-hidden="true">›</span></button>`;
+  return cab + `<button class="stage ${simDone(r.conv) ? 'done' : ''}" data-act="go" data-v="sim" data-c="${r.conv}"><span class="n" style="font-size:12px;font-style:normal;font-family:var(--f-mono)">${simDone(r.conv) ? '✓' : esc(r.short || r.name.slice(0, 3))}</span><span class="grow"><b>${esc(r.titulo || r.name)}</b><span class="s">${r.test ? `Test 0${r.test} · ` : r.sub ? esc(r.sub) + ' · ' : ''}${r.ids.length} preguntas${r.ids.length < EXAM.questions ? ' (sin las anuladas)' : ''}${(n => n ? ` · <span class="avc">${n} con aviso</span>` : '')(r.ids.filter(id => QBY[id] && QBY[id].av && QBY[id].av.n !== 'fuera').length)}${b != null ? ` · mejor ${b}/${r.ids.length}` : ''}</span></span><span class="muted" aria-hidden="true">›</span></button>`;
 }).join('')}
 <div class="label">Historial</div>
-${hist.length ? `<div class="panel"><ul class="list">${hist.map(s => `<li><span class="grow"><b>${s.m === 'sim' ? 'Simulacro' : 'Examen ' + esc(convName(s.m))}</b><br><span class="small muted">${fmtDate(s.d, { day: 'numeric', month: 'short' })} · ${Math.round(s.sec / 60)} min</span></span><span class="mono">${s.s}/${s.n}</span><span class="tag ${s.s >= EXAM.pass ? 'ok' : 'off'}">${s.s >= EXAM.pass ? 'Apto' : 'No apto'}</span></li>`).join('')}</ul></div>` : '<p class="muted small">Todavía no has hecho ningún simulacro.</p>'}`;
+${hist.length ? `<div class="panel"><ul class="list">${hist.map(s => `<li><span class="grow"><b>${s.m === 'sim' ? 'Simulacro' : 'Examen ' + esc(convName(s.m))}</b><br><span class="small muted">${fmtDate(s.d, { day: 'numeric', month: 'short' })} · ${Math.round(s.sec / 60)} min</span></span><span class="mono">${s.s}/${s.n}</span><span class="tag ${simApto(s) ? 'ok' : 'off'}">${simApto(s) ? 'Apto' : 'No apto'}</span></li>`).join('')}</ul></div>` : '<p class="muted small">Todavía no has hecho ningún simulacro.</p>'}`;
   },
 };
 
@@ -1429,11 +1472,12 @@ VIEWS.sim = {
 };
 function simIntro(p) {
   return `<div class="result"><div class="flag pop">${flagSvg('P')}</div><h2>${p.c ? 'Convocatoria de ' + esc(convName(p.c)) : 'Simulacro'}</h2>
-<p class="muted">${p.c ? `Las ${S.items.length} preguntas del test 0${(DATA.replicas.find(x => x.conv === p.c) || {}).test || 1}, en el orden y con las respuestas del examen original.${S.items.some(x => x.q.av && x.q.av.n !== 'fuera') ? ' Algunas son de normas que han cambiado: llevan un aviso encima del enunciado.' : ''}` : 'Treinta preguntas nuevas cada vez, repartidas por temas con el peso que tienen en el examen.'}</p></div>
-<div class="panel"><dl class="dl"><dt>Preguntas</dt><dd>${S.items.length}, con 4 respuestas</dd><dt>Tiempo</dt><dd>${EXAM.minutes} minutos</dd><dt>Para aprobar</dt><dd>${EXAM.pass} aciertos (60 %)</dd><dt>Corrección</dt><dd>${P.instant ? 'Al momento: ves si aciertas en cada pregunta' : 'Al entregar, como en el examen real'}</dd></dl></div>
+<p class="muted">${p.c ? `Las ${S.items.length} preguntas ${(r => r.test ? 'del test 0' + r.test : 'del examen')(DATA.replicas.find(x => x.conv === p.c) || {})}, en el orden y con las respuestas del examen original.${S.items.some(x => x.q.av && x.q.av.n !== 'fuera') ? ' Algunas son de normas que han cambiado: llevan un aviso encima del enunciado.' : ''}` : `${EXAM.questions} preguntas nuevas cada vez, repartidas por temas con el peso que tienen en el examen.`}</p></div>
+<div class="panel"><dl class="dl"><dt>Preguntas</dt><dd>${S.items.length}, con 4 respuestas</dd><dt>Tiempo</dt><dd>${EXAM.minutes} minutos</dd><dt>Para aprobar</dt><dd>${EXAM.pass} aciertos (${pctPass()} %)${(EXAM.limits || []).length ? ' y no más de ' + EXAM.limits.map(l => `${l.max} fallos en ${l.n.toLowerCase()}`).join(' ni ') : ''}</dd><dt>Corrección</dt><dd>${P.instant ? 'Al momento: ves si aciertas en cada pregunta' : 'Al entregar, como en el examen real'}</dd></dl></div>
 <div class="row" style="margin-top:14px"><span class="grow">Corrección</span><div class="seg" role="group" aria-label="Corrección">${[[1, 'Al momento'], [0, 'Al entregar']].map(([k, n]) => `<button class="${!!P.instant === !!k ? 'on' : ''}" data-act="simMode" data-k="${k}" aria-pressed="${!!P.instant === !!k}">${n}</button>`).join('')}</div></div>
 <button class="btn mag wide" style="margin-top:16px" data-act="simStart">Zarpar</button>`;
 }
+ACT.simCcaa = d => { P.ccaa = d.k; save(); rerender(); };
 ACT.simMode = d => { P.instant = d.k === '1'; save(); rerender(); };
 ACT.simStart = () => {
   S.started = true;
@@ -1459,7 +1503,7 @@ function simQuestion() {
   const good = shown && it.pick === it.ans;
   return `
 <div class="prog"><span>${S.i + 1}/${n}</span><div class="bar"><i style="width:${pct(answered, n)}%"></i></div><span>${answered} resp.</span></div>
-${avisoHtml(it.q)}<p class="q" style="margin-top:14px">${esc(it.q.q)}</p>
+${avisoHtml(it.q)}<p class="q" style="margin-top:14px">${esc(it.q.q)}</p>${figHtml(it.q)}
 ${it.order.map((_, j) => optBtn(it, j, 'simPick', shown)).join('')}
 ${shown ? `<div class="fb ${good ? '' : 'bad'}" id="fb" aria-live="polite"><span class="h">${good ? 'Correcto' : `Incorrecto · la buena es la ${'ABCD'[it.ans]}`}</span>${it.q.e || ''}</div>` : ''}
 <div class="btnrow"><button class="btn ghost" data-act="simPrev" ${S.i === 0 ? 'disabled' : ''}>Anterior</button><button class="btn" data-act="simNext" ${S.i === n - 1 ? 'disabled' : ''}>Siguiente</button></div>
@@ -1504,13 +1548,14 @@ function simSubmit(auto) {
     b[1]++; if (good) b[0]++;
   });
   const secs = Math.min(EXAM.minutes * 60, Math.round((Date.now() - S.t0) / 1000));
-  P.sims.push({ d: dayKey(), m: S.conv || 'sim', s: ok, n, sec: secs });
+  const ex = examApto(S.items);
+  P.sims.push({ d: dayKey(), m: S.conv || 'sim', s: ok, n, sec: secs, ap: ex.ap ? 1 : 0 });
   if (P.sims.length > 80) P.sims = P.sims.slice(-80);
   const firstBad = S.items.findIndex(it => it.pick !== it.ans);
-  S.res = { ok, n, secs, byT, auto };
+  S.res = { ok, n, secs, byT, auto, ap: ex.ap, lim: ex.lim };
   S.ri = firstBad < 0 ? 0 : firstBad;
   addXP(ok * XP.sim, 'examen');
-  if (ok >= EXAM.pass) {
+  if (ex.ap) {
     setTimeout(() => addXP(XP.simPass, 'travesía de altura'), 900);
     award('trip');
     if (S.conv) award('real');
@@ -1520,16 +1565,17 @@ function simSubmit(auto) {
   render(true);
 }
 function simResult(p) {
-  const r = S.res, pass = r.ok >= EXAM.pass;
+  const r = S.res, pass = r.ap != null ? r.ap : r.ok >= EXAM.pass;
   const it = S.items[S.ri];
   const topics = Object.keys(r.byT).map(Number).sort((a, b) => a - b);
   return `<div class="result"><div class="flag pop">${flagSvg(pass ? 'C' : 'N')}</div><h2>${pass ? 'Travesía completada' : 'Esta vez, no'}</h2>
 <div class="big">${r.ok}<small>/${r.n}</small></div><span class="verdict ${pass ? 'ok' : 'bad'}">${pass ? 'APTO' : 'NO APTO'}</span>
-<p class="muted">${r.auto ? 'Se acabó el tiempo. ' : ''}Tiempo: ${Math.floor(r.secs / 60)} min ${r.secs % 60} s. ${pass ? `Margen de ${plural(r.ok - EXAM.pass, 'acierto', 'aciertos')} sobre el aprobado.` : `Te faltaron ${plural(EXAM.pass - r.ok, 'acierto', 'aciertos')}.`}</p></div>
+<p class="muted">${r.auto ? 'Se acabó el tiempo. ' : ''}Tiempo: ${Math.floor(r.secs / 60)} min ${r.secs % 60} s. ${pass ? `Margen de ${plural(r.ok - EXAM.pass, 'acierto', 'aciertos')} sobre el aprobado.` : r.ok >= EXAM.pass ? 'Tienes los aciertos, pero te pasaste de fallos en ' + (r.lim || []).filter(l => !l.ok).map(l => l.n.toLowerCase()).join(' y ') + '.' : `Te faltaron ${plural(EXAM.pass - r.ok, 'acierto', 'aciertos')}.`}</p></div>
+${(r.lim || []).length ? `<div class="panel"><ul class="list">${r.lim.map(l => `<li><span class="grow small"><b>${esc(l.n)}</b> · máximo ${plural(l.max, 'fallo', 'fallos')}</span><span class="mono">${l.mal} mal de ${l.total}</span><span class="tag ${l.ok ? 'ok' : 'off'}">${l.ok ? 'Bien' : 'Te pasas'}</span></li>`).join('')}</ul></div>` : ''}
 <div class="label">Corrección · toca una casilla</div>
 <div class="qgrid">${S.items.map((x, k) => `<button class="${x.pick == null ? 'blank' : x.pick === x.ans ? 'ok' : 'bad'} ${k === S.ri ? 'cur' : ''}${avCls(x.q)}" data-act="simSee" data-k="${k}" aria-label="Pregunta ${k + 1}">${k + 1}</button>`).join('')}</div>
 <div class="panel"><div class="qmeta" style="margin-top:0"><span class="tag off">Pregunta ${S.ri + 1}</span>${qTag(it.q)}<span class="tag off">Tema ${it.q.t}</span>${it.pick == null ? '<span class="tag warn">En blanco</span>' : ''}</div>
-${avisoHtml(it.q)}<p class="q">${esc(it.q.q)}</p>${it.order.map((_, j) => optBtn(it, j, 'noop', true)).join('')}
+${avisoHtml(it.q)}<p class="q">${esc(it.q.q)}</p>${figHtml(it.q)}${it.order.map((_, j) => optBtn(it, j, 'noop', true)).join('')}
 <div class="small muted">${it.q.e || ''}</div>${qTools(it.q)}</div>
 <div class="label">Por temas</div>
 <div class="panel"><ul class="list">${topics.map(t => `<li><span class="fl">${topicFlag(t)}</span><span class="grow small">${t}. ${esc(TOPIC[t].title)}</span><span class="mono">${r.byT[t][0]}/${r.byT[t][1]}</span></li>`).join('')}</ul></div>
@@ -1540,7 +1586,8 @@ ACT.noop = () => {};
 
 /* --- Repaso: test de cada tema con sus preguntas oficiales vigentes --- */
 const vigente = q => q.src === 'oficial' && !(q.av && (q.av.n === 'derogada' || q.av.n === 'fuera'));
-const vigentesDe = t => (BYT[t] || []).filter(vigente);
+// mientras un curso nuevo no tenga preguntas oficiales de un tema, se usan las de práctica
+const vigentesDe = t => { const v = (BYT[t] || []).filter(vigente); return v.length ? v : (BYT[t] || []).filter(q => q.src === 'practica'); };
 const TANDA = 20;
 // fallos pendientes: última respuesta mal (caja 1), en exámenes de tema, simulacros o tests; salen al acertarlas
 const sirve = q => !(q.av && (q.av.n === 'derogada' || q.av.n === 'fuera'));
@@ -1639,12 +1686,7 @@ const stemShort = s => {
 };
 const ansShort = s => (s.length > 90 ? s.slice(0, 87).replace(/\s+\S*$/, '') + '…' : s);
 
-const CSECS = [
-  ['Puertos, navegación y Administración', [1, 2, 3, 4, 5, 6]],
-  ['Náutica de recreo', [7, 8, 9, 10, 11, 12, 13]],
-  ['Salvamento, registro y Código Civil', [14, 15, 16]],
-  ['Contaminación y radiocomunicaciones', [17, 18, 19]],
-];
+const CSECS = CURSO.clavesSecs || [];
 const nOf = n => (n >= nConv ? 'en todos los exámenes' : `en ${n} de ${nConv} exámenes`);
 const cbar = n => `<span class="cbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * n / nConv))}%"></i></span>`;
 function topFacts(lim) {
@@ -1659,7 +1701,7 @@ VIEWS.claves = {
     const nDoble = clavePickIds('doble').length;
     return `
 <div class="panel" style="margin-top:16px">
-  <p class="lead" style="margin:0">Desde octubre de 2019, <b>cada número de pregunta del examen cae siempre en la misma norma</b>. Esto es el examen por dentro, sacado de ${nConv} convocatorias oficiales: lo imprescindible, qué cae en cada número y las preguntas que se repiten.</p>
+  <p class="lead" style="margin:0">${((CURSO.claves || {}).lead || '').replace('{n}', nConv)}</p>
   <div class="btnrow" style="margin-top:12px"><button class="btn mag" data-act="go" data-v="reviewRun" data-k="rep">Practicar repetidas (${nRep})</button><button class="btn ghost" data-act="go" data-v="reviewRun" data-k="doble">Temas que valen 2 (${nDoble})</button></div>
 </div>
 <div class="label">Imprescindibles · lo que más ha salido</div>
@@ -1726,22 +1768,22 @@ VIEWS.log = {
     return `
 <div class="label">Registro de navegación</div>
 <div class="panel">
-  <div class="row"><span class="grow"><b>Millas</b></span><span class="mono">${nf(P.xp)} / 2.500</span></div><div class="bar"><i style="width:${w(P.xp, GOAL.miles)}%"></i></div>
-  <div class="row" style="margin-top:12px"><span class="grow"><b>Días de mar</b> <span class="small muted">(días con ${GOAL.dayMiles} millas o más)</span></span><span class="mono">${seaDays()} / 50</span></div><div class="bar"><i style="width:${w(seaDays(), GOAL.days)}%"></i></div>
-  <div class="row" style="margin-top:12px"><span class="grow"><b>Travesías de altura</b> <span class="small muted">(simulacros aprobados)</span></span><span class="mono">${trips()} / 5</span></div><div class="bar"><i style="width:${w(trips(), GOAL.trips)}%"></i></div>
-  <p class="small muted" style="margin:12px 0 0">Es un guiño al registro que exige el art. 93.3.c) del RD 269/2022 para el certificado: 50 días y 2.500 millas, con al menos cinco travesías de más de 60 millas como patrón.</p>
+  <div class="row"><span class="grow"><b>Millas</b></span><span class="mono">${nf(P.xp)} / ${nf(GOAL.miles)}</span></div><div class="bar"><i style="width:${w(P.xp, GOAL.miles)}%"></i></div>
+  <div class="row" style="margin-top:12px"><span class="grow"><b>Días de mar</b> <span class="small muted">(días con ${GOAL.dayMiles} millas o más)</span></span><span class="mono">${seaDays()} / ${GOAL.days}</span></div><div class="bar"><i style="width:${w(seaDays(), GOAL.days)}%"></i></div>
+  <div class="row" style="margin-top:12px"><span class="grow"><b>Travesías de altura</b> <span class="small muted">(simulacros aprobados)</span></span><span class="mono">${trips()} / ${GOAL.trips}</span></div><div class="bar"><i style="width:${w(trips(), GOAL.trips)}%"></i></div>
+  ${CURSO.goalNota ? `<p class="small muted" style="margin:12px 0 0">${CURSO.goalNota}</p>` : ''}
 </div>
 <div class="label">Rango</div>
 <div class="panel"><div class="row wrap">${RANKS.map(([m, n]) => `<span class="tag ${P.xp >= m ? (n === r.name ? '' : 'ok') : 'off'}">${n}</span>`).join('')}</div>
-<p class="small muted" style="margin:10px 0 0">${r.next ? `Te faltan ${nf(r.next[0] - P.xp)} millas para ${r.next[1]}.` : 'Has completado las 2.500 millas.'}</p></div>
+<p class="small muted" style="margin:10px 0 0">${r.next ? `Te faltan ${nf(r.next[0] - P.xp)} millas para ${r.next[1]}.` : `Has completado las ${nf(GOAL.miles)} millas.`}</p></div>
 <div class="label">Cifras</div>
 <div class="logbook" style="margin-top:0">
-  <div><span class="k">Temas</span><div class="v">${passed}<small> /19</small></div></div>
+  <div><span class="k">Temas</span><div class="v">${passed}<small> /${NT()}</small></div></div>
   <div><span class="k">Respuestas</span><div class="v">${nf(P.st.ans)}</div></div>
   <div><span class="k">Acierto</span><div class="v">${P.st.ans ? acc + '<small> %</small>' : '—'}</div></div>
   <div><span class="k">Racha</span><div class="v">${streak()}<small> días</small></div></div>
   <div><span class="k">Simulacros</span><div class="v">${P.sims.length}</div></div>
-  <div><span class="k">Mejor nota</span><div class="v">${P.sims.length ? Math.max(...P.sims.map(s => s.s)) + '<small> /30</small>' : '—'}</div></div>
+  <div><span class="k">Mejor nota</span><div class="v">${P.sims.length ? Math.max(...P.sims.map(s => s.s)) + `<small> /${EXAM.questions}</small>` : '—'}</div></div>
 </div>
 <div class="label">Temas</div>
 <div class="panel"><ul class="list" style="margin:-6px 0">${TOPICS.map(t => {
@@ -1772,42 +1814,39 @@ VIEWS.info = {
   title: 'El examen',
   render() {
     const d = k => fmtDate(k, { day: 'numeric', month: 'long' });
-    const MIN = 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulos-profesionales-formacion-maritima-documentos-y-guardia-de-la-gente-de-mar/titulaciones-profesionales/examenes-y-pruebas-nacionales';
+    const C = CURSO;
+    const lim = (EXAM.limits || []).map(l => `${l.max} en ${l.n.toLowerCase()}`);
     return `
 <div class="label">Próximo examen</div>
 ${EXAM.approx ? `<div class="panel"><div class="qmeta" style="margin-top:0"><span class="tag warn">Fecha aproximada</span></div><dl class="dl" style="margin-top:10px">
   <dt>Convocatoria</dt><dd>${esc(EXAM.name)}</dd>
   <dt>Fecha</dt><dd>Hacia el ${fmtDate(EXAM.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Aún no está publicada</dd>
-  <dt>Matrícula</dt><dd>Previsiblemente del ${d(EXAM.enrolFrom)} al ${d(EXAM.enrolTo)}, por «matriculación exprés» en la sede electrónica o en registro</dd>
+  <dt>Matrícula</dt><dd>Previsiblemente del ${d(EXAM.enrolFrom)} al ${d(EXAM.enrolTo)}${C.matricula ? ', ' + C.matricula : ''}</dd>
   <dt>Lugar</dt><dd>${esc(EXAM.place)}</dd>
-  <dt>Requisito</dt><dd>Título de Capitán de Yate</dd>
+  ${C.requisito ? `<dt>Requisito</dt><dd>${C.requisito}</dd>` : ''}
 </dl>
-<p class="small muted" style="margin:12px 0 0">${esc(EXAM.prev)} Las fechas de 2027 saldrán en una resolución de la Dirección General de la Marina Mercante que se publica en el BOE, normalmente a finales de enero.</p></div>` : `<div class="panel"><dl class="dl">
+<p class="small muted" style="margin:12px 0 0">${esc(EXAM.prev || '')} ${C.fechasNota || ''}</p></div>` : `<div class="panel"><dl class="dl">
   <dt>Fecha</dt><dd>${fmtDate(EXAM.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</dd>
   <dt>Lugar</dt><dd>${esc(EXAM.place)}</dd>
-  <dt>Matrícula</dt><dd>Del ${d(EXAM.enrolFrom)} al ${d(EXAM.enrolTo)}, por «matriculación exprés» en la sede electrónica o en registro</dd>
-  <dt>Requisito</dt><dd>Título de Capitán de Yate</dd>
+  <dt>Matrícula</dt><dd>Del ${d(EXAM.enrolFrom)} al ${d(EXAM.enrolTo)}${C.matricula ? ', ' + C.matricula : ''}</dd>
+  ${C.requisito ? `<dt>Requisito</dt><dd>${C.requisito}</dd>` : ''}
 </dl></div>`}
 <div class="label">Dónde consultarlo cuando salga</div>
 <div class="panel prose small"><ul>
-<li>${ext(MIN, 'Ministerio de Transportes: exámenes y pruebas nacionales')}: fechas, listas de admitidos, hora y lugar, exámenes y plantillas.</li>
-<li>${ext('https://www.boe.es/', 'Boletín Oficial del Estado')}: busca «patrón profesional de embarcaciones de recreo». Ahí sale la resolución con el temario, la fecha y el plazo de matrícula.</li>
-<li>${ext('https://sede.transportes.gob.es/', 'Sede electrónica del Ministerio')}: para matricularte cuando se abra el plazo.</li>
+${(C.donde || []).map(([u, n, x]) => `<li>${ext(u, esc(n))}: ${x}</li>`).join('')}
 </ul></div>
 <div class="label">Cómo es la prueba</div>
 <div class="panel"><dl class="dl">
   <dt>Preguntas</dt><dd>${EXAM.questions}, con cuatro respuestas y una sola correcta</dd>
-  <dt>Tiempo</dt><dd>Una hora</dd>
-  <dt>Aprobado</dt><dd>${EXAM.pass} aciertos (60 %); las bases no prevén que los fallos resten</dd>
-  <dt>Temario</dt><dd>19 temas (anexo II de la Resolución de 11 de junio de 2026)</dd>
-</dl></div>
-<div class="label">Lo que te da el certificado</div>
-<div class="panel prose"><p>Gobierno de embarcaciones de recreo españolas de las listas 6.ª y 7.ª, de hasta 24 m de eslora y con un máximo de 12 pasajeros además de la tripulación (art. 93.2 del RD 269/2022):</p>
-<ul><li><b>Primera categoría:</b> navegación a lo largo de la costa hasta 60 millas de ella.</li><li><b>Segunda categoría:</b> cabotaje y costa hasta 150 millas; exige además 24 meses de embarco como PPER.</li><li><b>Formación:</b> instructor en las prácticas básicas de seguridad y navegación de PNB y PER.</li></ul>
-<p>Para la primera categoría (art. 93.3) necesitas 20 años, Capitán de Yate, un registro de 50 días y 2.500 millas con al menos cinco travesías de más de 60 millas como patrón, operador general o restringido del SMSSM, formación básica en seguridad, formación sanitaria específica inicial, certificado médico y aprobar esta prueba. El certificado vale 5 años.</p></div>
+  <dt>Tiempo</dt><dd>${EXAM.minutes === 60 ? 'Una hora' : EXAM.minutes + ' minutos'}</dd>
+  <dt>Aprobado</dt><dd>${EXAM.pass} ${C.aprobadoTxt || 'aciertos'}${lim.length ? `. Además, como máximo ${lim.join(' y ')} fallos` : ''}</dd>
+  <dt>Temario</dt><dd>${C.temario || ''}</dd>
+</dl>${EXAM.units ? `<table class="ut"><thead><tr><th>Unidad</th><th>Preguntas</th><th>Fallos máx.</th></tr></thead><tbody>${EXAM.units.map(u => `<tr><td>${esc(u.n)}</td><td>${u.q}</td><td>${u.max == null ? '—' : u.max}</td></tr>`).join('')}</tbody></table>` : ''}</div>
+<div class="label">${esc(C.atribucionesTitulo || 'Lo que te da el título')}</div>
+<div class="panel prose">${C.atribuciones || ''}</div>
 <div class="label">Fuentes</div>
 <div class="panel prose small"><ul>
-<li>${ext(MIN, 'Exámenes y plantillas publicados por el Ministerio')}</li>
+${(C.fuentes || []).map(([u, n]) => `<li>${ext(u, esc(n))}</li>`).join('')}
 <li>Normativa de cada tema: enlaces al BOE en la ficha del tema.</li></ul></div>
 <p class="foot">App de estudio no oficial. Ante cualquier duda manda el BOE.</p>`;
   },
@@ -1834,7 +1873,7 @@ function debiles(k) {
     .filter(x => vigentesDe(x.t).length)
     .sort((a, b) => b.loss - a.loss).slice(0, k);
 }
-function chipTxt() { return `≈ ${notaEstimada().v}/30`; }
+function chipTxt() { return `≈ ${notaEstimada().v}/${EXAM.questions}`; }
 function notaTexto(ne) {
   if (ne.resp < 25) return 'Estimación provisional: se afina a medida que respondes preguntas.';
   if (ne.v >= EXAM.pass) return `Hoy aprobarías, con ${plural(ne.v - EXAM.pass, 'acierto', 'aciertos')} de margen.`;
@@ -1848,7 +1887,7 @@ const aprobados = () => TOPICS.filter(t => topicPassed(t.id)).length;
 function calcPlan(f, d) {
   const left = keyToNum(f) - today();
   if (left <= 0) return { err: 'Esa fecha ya ha pasado.' };
-  const rest = 19 - aprobados();
+  const rest = NT() - aprobados();
   const reserva = left > 42 ? 14 : left > 21 ? 7 : 0;
   const semanas = Math.max(1, (left - reserva) / 7);
   const porSemana = rest / semanas;
@@ -1857,7 +1896,7 @@ function calcPlan(f, d) {
 }
 function planTexto(c) {
   if (c.err) return c.err;
-  if (!c.rest) return `Quedan ${plural(c.left, 'día', 'días')} y ya tienes los 19 temas aprobados: dedica cada sesión a exámenes oficiales y a tus fallos.`;
+  if (!c.rest) return `Quedan ${plural(c.left, 'día', 'días')} y ya tienes los ${NT()} temas aprobados: dedica cada sesión a exámenes oficiales y a tus fallos.`;
   const r1 = Math.round(c.porSemana * 10) / 10;
   const ps = c.porSemana < 1 ? 'menos de 1 tema por semana' : r1 === 1 ? '1 tema por semana' : `${String(r1).replace('.', ',')} temas por semana`;
   return `Quedan ${plural(c.left, 'día', 'días')}. Para los ${plural(c.rest, 'tema que te falta', 'temas que te faltan')}: ${ps}, unas ${plural(c.etapas, 'etapa', 'etapas')} en cada día de estudio${c.reserva ? `, y las últimas ${c.reserva === 14 ? 'dos semanas' : 'semana'} solo exámenes oficiales y repaso` : ''}.`;
@@ -1870,7 +1909,7 @@ function planEstado() {
   const reserva = f - i > 42 ? 14 : f - i > 21 ? 7 : 0;
   const tramo = Math.max(1, f - reserva - i);
   const frac = Math.min(1, Math.max(0, (hoy - i) / tramo));
-  const esperado = Math.floor(pl.p0 + (19 - pl.p0) * frac);
+  const esperado = Math.floor(pl.p0 + (NT() - pl.p0) * frac);
   const diff = aprobados() - esperado;
   if (diff < 0) return { t: `Vas ${plural(-diff, 'tema', 'temas')} por detrás del plan: hoy conviene avanzar un poco más.`, c: 'warn' };
   if (diff > 0) return { t: `Vas ${plural(diff, 'tema', 'temas')} por delante del plan.`, c: 'ok' };
@@ -1924,7 +1963,7 @@ function bienvenida() {
   return `<div class="panel guia" id="guia"><b style="font-size:18px">Primeros pasos</b>
 <p class="small muted" style="margin:4px 0 0">Tres cosas y ya sabrás por dónde ir.</p>
 <ol class="pasos">
-${li(P.nivel, 'Prueba de nivel', '19 preguntas oficiales, una por tema. Unos 10 minutos.', 'go', 'nivel', P.nivel ? 'Repetir' : 'Hacer')}
+${li(P.nivel, 'Prueba de nivel', `${NT()} preguntas oficiales, una por tema. Unos 10 minutos.`, 'go', 'nivel', P.nivel ? 'Repetir' : 'Hacer')}
 ${li(P.plan, 'Fecha de tu examen', 'La app reparte los temas hasta ese día.', 'go', 'plan', P.plan ? 'Cambiar' : 'Poner')}
 ${li(tour, 'Recorrido por la app', 'Un minuto para saber qué hay en cada sitio.', 'tour', '', tour ? 'Repetir' : 'Ver')}
 </ol>
@@ -1996,7 +2035,7 @@ VIEWS.nivel = {
       const ne = notaEstimada();
       const mal = S.items.filter(x => x.pick !== x.ans).map(x => x.q.t);
       return `<div class="result"><div class="flag pop">${flagSvg('C')}</div><h2>Ya sabes de dónde partes</h2>
-<div class="big">${S.ok}<small>/${S.items.length}</small></div><p class="muted">Nota estimada ahora: <b>≈ ${ne.v}/30</b>. ${notaTexto(ne)}</p></div>
+<div class="big">${S.ok}<small>/${S.items.length}</small></div><p class="muted">Nota estimada ahora: <b>≈ ${ne.v}/${EXAM.questions}</b>. ${notaTexto(ne)}</p></div>
 <div class="panel"><ul class="list" style="margin:-6px 0">${S.items.map(x => `<li><span class="fl">${topicFlag(x.q.t)}</span><span class="grow small"><b>${x.q.t}.</b> ${esc(TOPIC[x.q.t].title)}</span><span class="mono" style="color:var(${x.pick === x.ans ? '--ok' : '--bad'})">${x.pick === x.ans ? 'Bien' : 'Mal'}</span></li>`).join('')}</ul></div>
 ${mal.length ? `<p class="small muted">Los temas en «Mal» son por donde más nota puedes ganar. Los verás en «Lo que más nota te resta», en la portada.</p>` : ''}
 ${quizReview(S.items)}
@@ -2068,44 +2107,7 @@ ACT.ficha = d => {
 };
 
 /* --- glosario --- */
-const GLOSARIO = [
-  ['Abanderamiento', 'Dar a un barco la nacionalidad española e inscribirlo en el registro. Le da derecho a llevar la bandera.', 8],
-  ['Armador', 'Quien explota el buque. Nombra y cesa al capitán y contrata la dotación.', 2],
-  ['Artefacto naval', 'Construcción flotante destinada a quedarse en un punto fijo (o un buque amarrado o fondeado permanentemente para otra actividad).', 2],
-  ['Buque', 'Vehículo con cubierta corrida y eslora de 24 m o más. Si no tiene cubierta corrida o mide menos, es una embarcación.', 2],
-  ['Calado', 'Distancia vertical entre la línea de flotación y la parte más baja del casco.', null],
-  ['Capitanía Marítima', 'Oficina de la Administración marítima en cada puerto importante: despachos, inspecciones, registro y seguridad de la navegación en su zona.', 4],
-  ['Categoría de diseño', 'Letra (A, B, C o D) que da el marcado CE según el viento y las olas que aguanta el barco. Decide en qué zonas puede navegar: A, zonas 1 a 7; B, 2 a 7; C, 4 a 7; D, solo zona 7.', 12],
-  ['Despacho', 'Autorización de la Capitanía Marítima para que un barco salga a navegar.', 5],
-  ['DGMM', 'Dirección General de la Marina Mercante, del Ministerio de Transportes. Es quien convoca el examen del PPER.', 3],
-  ['Dotación', 'Conjunto de personas empleadas a bordo: capitán, oficiales y subalternos.', 2],
-  ['Embarcación', 'Barco sin cubierta corrida o de menos de 24 m de eslora.', 2],
-  ['Eslora', 'Longitud del barco de proa a popa.', null],
-  ['Francobordo', 'Altura del costado que queda por encima del agua, desde la flotación hasta la cubierta.', 7],
-  ['Hipoteca naval', 'Hipoteca sobre un buque, embarcación o artefacto naval, incluso en construcción. Sigue al barco aunque cambie de dueño.', 15],
-  ['LNM', 'Ley 14/2014, de Navegación Marítima. Regula el buque, su propiedad, la dotación, los contratos y los accidentes.', 2],
-  ['LSD', 'Llamada selectiva digital: alerta automática por radio (VHF, MF o HF) que identifica al barco con su MMSI.', 19],
-  ['Lista sexta', 'Registro de las embarcaciones de recreo que se usan con fines comerciales (por ejemplo, alquiler).', 8],
-  ['Lista séptima', 'Registro de las embarcaciones de recreo de uso privado, sin ánimo de lucro.', 8],
-  ['Manga', 'Anchura máxima del barco.', null],
-  ['Marcado CE', 'Marca que acredita que una embarcación de recreo cumple los requisitos de seguridad europeos. Lleva asociada su categoría de diseño.', 13],
-  ['MARPOL', 'Convenio internacional para prevenir la contaminación desde buques. Su anexo IV trata las aguas sucias y el V, las basuras.', 18],
-  ['Matrícula', 'Identificación del barco en el registro: lista, provincia marítima, distrito, folio y año de inscripción.', 8],
-  ['MMSI', 'Número de nueve cifras que identifica la radio de un barco. Lo asigna la DGMM y hace falta para la LSD y las radiobalizas.', 19],
-  ['NAVTEX', 'Receptor que imprime o muestra avisos meteorológicos y a los navegantes emitidos en 518 kHz.', 19],
-  ['Naviero (empresa naviera)', 'Quien explota buques mercantes, propios o ajenos.', 1],
-  ['Pasaje', 'Las personas que van a bordo sin formar parte de la dotación.', null],
-  ['PPER', 'Patrón Profesional de Embarcaciones de Recreo. Permite gobernar recreo de listas 6.ª y 7.ª de hasta 24 m y 12 pasajeros. Para presentarse hay que tener el título de Capitán de Yate.', null],
-  ['Radiobaliza', 'Equipo que, al activarse, envía por satélite una alerta de socorro con la posición del barco (406 MHz).', 19],
-  ['Respondedor de radar', 'Equipo de supervivencia que aparece en las pantallas de radar cercanas (9 GHz) para que localicen la balsa o el barco.', 19],
-  ['Rol', 'Documento oficial con los datos del barco, su tripulación y los despachos.', 5],
-  ['SASEMAR', 'Sociedad de Salvamento y Seguridad Marítima (Salvamento Marítimo). Coordina el rescate y la lucha contra la contaminación en el mar.', 14],
-  ['SMSSM', 'Sistema Mundial de Socorro y Seguridad Marítimos (GMDSS en inglés): los equipos y procedimientos de radio para emergencias.', 19],
-  ['TRLPEMM', 'Texto refundido de la Ley de Puertos del Estado y de la Marina Mercante (Real Decreto Legislativo 2/2011).', 1],
-  ['VHF', 'Radio de muy alta frecuencia para comunicaciones cercanas. El canal 16 es el de socorro, urgencia y seguridad.', 19],
-  ['Zonas de navegación', 'Las siete zonas en que se puede navegar con recreo, de la 1 (ilimitada) a la 7 (aguas protegidas). El equipo de seguridad obligatorio depende de la zona.', 12],
-  ['Zonas marítimas A1 a A4', 'Áreas de cobertura de radio del SMSSM: A1, VHF de una costera; A2, onda media; A3, satélite Inmarsat; A4, el resto.', 19],
-];
+const GLOSARIO = CURSO.glosario || [];
 VIEWS.glosario = {
   title: 'Glosario',
   render() {
@@ -2172,22 +2174,22 @@ ACT.ics = () => {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const dia = k => { const n = keyToNum(k) + 1; const dt = new Date(n * 864e5); return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}`; };
   const ev = [];
-  ev.push(['BEGIN:VEVENT', `UID:rumbo-pper-diario-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART:${d0}T${pad(h)}0000`, 'DURATION:PT20M',
-    `RRULE:FREQ=DAILY;UNTIL=${icsFecha(f)}T235959`, 'SUMMARY:Rumbo al PPER: tu sesión de hoy', 'DESCRIPTION:Abre https://pper.rumboalexamen.es/ y pulsa Empezar.',
+  ev.push(['BEGIN:VEVENT', `UID:rumbo-${CURSO.id}-diario-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART:${d0}T${pad(h)}0000`, 'DURATION:PT20M',
+    `RRULE:FREQ=DAILY;UNTIL=${icsFecha(f)}T235959`, `SUMMARY:${CURSO.app}: tu sesión de hoy`, `DESCRIPTION:Abre ${/^https?:/.test(location.origin) ? location.origin : 'https://pper.rumboalexamen.es'}/ y pulsa Empezar.`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Tu sesión de hoy', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT']);
   const aprox = f === EXAM.date && EXAM.approx ? ' (fecha aproximada: compruébala en el BOE)' : '';
   if (f === EXAM.date && keyToNum(EXAM.enrolFrom) > today()) {
-    ev.push(['BEGIN:VEVENT', `UID:rumbo-pper-matricula-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsFecha(EXAM.enrolFrom)}`, `DTEND;VALUE=DATE:${dia(EXAM.enrolFrom)}`,
-      `SUMMARY:PPER: se abre la matrícula${aprox}`, `DESCRIPTION:Plazo previsto del ${fmtDate(EXAM.enrolFrom)} al ${fmtDate(EXAM.enrolTo)}. Se hace en la sede electrónica del Ministerio de Transportes.`,
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Matrícula del PPER', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT']);
+    ev.push(['BEGIN:VEVENT', `UID:rumbo-${CURSO.id}-matricula-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsFecha(EXAM.enrolFrom)}`, `DTEND;VALUE=DATE:${dia(EXAM.enrolFrom)}`,
+      `SUMMARY:${CURSO.siglas}: se abre la matrícula${aprox}`, `DESCRIPTION:Plazo previsto del ${fmtDate(EXAM.enrolFrom)} al ${fmtDate(EXAM.enrolTo)}.`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:Matrícula del ${CURSO.siglas}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT']);
   }
-  ev.push(['BEGIN:VEVENT', `UID:rumbo-pper-examen-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsFecha(f)}`, `DTEND;VALUE=DATE:${dia(f)}`,
-    `SUMMARY:Examen del PPER${aprox}`, 'DESCRIPTION:Lleva tu documento de identidad. Comprueba hora y lugar en la web del Ministerio.',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Examen del PPER', 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT']);
-  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rumbo al examen//PPER//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...ev.flat(), 'END:VCALENDAR'].join('\r\n');
+  ev.push(['BEGIN:VEVENT', `UID:rumbo-${CURSO.id}-examen-${stamp}@rumboalexamen.es`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsFecha(f)}`, `DTEND;VALUE=DATE:${dia(f)}`,
+    `SUMMARY:Examen del ${CURSO.siglas}${aprox}`, 'DESCRIPTION:Lleva tu documento de identidad. Comprueba hora y lugar en la web de quien convoca.',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:Examen del ${CURSO.siglas}`, 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT']);
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//Rumbo al examen//${CURSO.siglas}//ES`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', ...ev.flat(), 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
-  a.download = 'rumbo-pper-recordatorios.ics';
+  a.download = `rumbo-${CURSO.id}-recordatorios.ics`;
   document.body.appendChild(a); a.click(); a.remove();
   toast('Abre el archivo para añadirlo a tu calendario');
 };
@@ -2197,8 +2199,8 @@ ACT.recH = d => { P.recH = +d.k; save(); rerender(); };
 const TOUR = [
   ['#hoy', 'Tu sesión de hoy', 'Cada día, la app te dice qué toca. Pulsa el botón y te lleva directamente.'],
   ['#nota', 'Tu nota estimada', `Lo que sacarías hoy sobre ${EXAM.questions}, según lo que aciertas. Con ${EXAM.pass} se aprueba.`],
-  ['.route', 'La ruta', 'Los 19 temas en orden. Cada uno tiene cinco etapas cortas y se aprueba con un examen del tema.'],
-  ['#tabs', 'El menú', 'Claves: lo que más cae. Repaso: tus fallos y las marcadas. Simulacro: los exámenes oficiales. Bitácora: tu progreso y ajustes. Examen: fechas y requisitos.'],
+  ['.route', 'La ruta', `Los ${NT()} temas en orden. Cada uno tiene cinco etapas cortas y se aprueba con un examen del tema.`],
+  ['#tabs', 'El menú', (TABS.some(t => t[0] === 'claves') ? 'Claves: lo que más cae. ' : '') + 'Repaso: tus fallos y las marcadas. Simulacro: los exámenes oficiales. Bitácora: tu progreso y ajustes. Examen: fechas y requisitos.'],
   ['#buscar', 'Buscar', 'Cualquier dato, norma o palabra del temario, con un glosario de términos.'],
 ];
 let tourI = -1;
@@ -2246,19 +2248,56 @@ ${P.guia && P.guia.x ? '<button class="btn ghost wide" data-act="guiaOn">Mostrar
 ACT.guiaOn = () => { P.guia = Object.assign({}, P.guia, { x: 0 }); save(); tab('home'); };
 const infoRender = VIEWS.info.render;
 VIEWS.info.render = function () {
-  const MIN = 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulos-profesionales-formacion-maritima-documentos-y-guardia-de-la-gente-de-mar/titulaciones-profesionales/examenes-y-pruebas-nacionales';
+  const MIN = CURSO.webExamen || '';
   return `<div class="label">Lo básico, si empiezas de cero</div>
 <div class="panel"><dl class="dl">
-  <dt>Quién</dt><dd>Quien ya tenga el título de <b>Capitán de Yate</b>.</dd>
-  <dt>Apuntarse</dt><dd>En el plazo de matrícula, por la sede electrónica del Ministerio de Transportes («matriculación exprés») o en un registro. Se paga una tasa; el importe y los pasos vienen en la resolución del BOE de cada convocatoria.</dd>
-  <dt>El día</dt><dd>Test de ${EXAM.questions} preguntas en ${EXAM.minutes} minutos. Lleva tu documento de identidad original. La lista de admitidos, la hora y el aula salen antes en la ${ext(MIN, 'web del Ministerio')}.</dd>
-  <dt>Aprobar</dt><dd>${EXAM.pass} aciertos de ${EXAM.questions}. Según las bases, los fallos no restan: no dejes ninguna en blanco.</dd>
-  <dt>Después</dt><dd>Aprobar te permite pedir el certificado, si cumples el resto de requisitos (los tienes más abajo, en «Lo que te da el certificado»).</dd>
+  <dt>Quién</dt><dd>${CURSO.quien || ''}</dd>
+  <dt>Apuntarse</dt><dd>${CURSO.apuntarse || ''}</dd>
+  <dt>El día</dt><dd>Test de ${EXAM.questions} preguntas en ${EXAM.minutes} minutos. Lleva tu documento de identidad original. La lista de admitidos, la hora y el aula salen antes en la ${MIN ? ext(MIN, CURSO.webExamenTxt || 'web del Ministerio') : 'web de quien convoca'}.</dd>
+  <dt>Aprobar</dt><dd>${EXAM.pass} aciertos de ${EXAM.questions}${(EXAM.limits || []).length ? ', sin pasarte de los fallos máximos de ' + EXAM.limits.map(l => l.n.toLowerCase()).join(' y ') : ''}. Según las bases, los fallos no restan: no dejes ninguna en blanco.</dd>
+  <dt>Después</dt><dd>${CURSO.despues || 'Aprobar te permite pedir el certificado, si cumples el resto de requisitos (los tienes más abajo, en «Lo que te da el certificado»).'}</dd>
 </dl></div>` + infoRender.call(this);
+};
+
+/* ===== Cursos: elegir titulación, ver en cuáles estás inscrito y pasar al siguiente ===== */
+const CURSOS_WEB = window.CURSOS_WEB || [];
+function cambiaCurso(id) {
+  const go = () => { try { localStorage.setItem('rumbo-curso', id); } catch (e) { /* sin almacenamiento */ } location.reload(); };
+  if (typeof Store !== 'undefined' && Store.ref) { Store.flush().then(go, go); } else go();
+}
+function catalogoHtml(mios) {
+  mios = mios || [];
+  return `<div class="cursos">${CURSOS_WEB.map(c => {
+    const mio = mios.includes(c.id), activo = c.id === CURSO.id && typeof P !== 'undefined' && P;
+    const sig = c.siguiente ? CURSOS_WEB.find(x => x.id === c.siguiente) : null;
+    let btn;
+    if (activo) btn = '<span class="tag">Estás aquí</span>';
+    else if (mio && c.estado === 'activo') btn = `<button class="btn" data-act="cursoAbrir" data-k="${c.id}">Abrir</button>`;
+    else if (c.estado !== 'activo') btn = `<span class="tag off">${mio ? 'Inscrito · ' : ''}En preparación</span>`;
+    else btn = `<button class="btn ghost" data-act="cursoInfo" data-k="${c.id}">Inscribirme</button>`;
+    return `<div class="curso ${activo ? 'on' : ''}"><span class="sig">${esc(c.siglas)}</span><span class="grow"><b>${esc(c.nombre)}</b><span class="small muted">${esc(c.desc || '')}${sig ? ` Después: ${esc(sig.siglas)}.` : ''}</span></span>${btn}</div>`;
+  }).join('')}</div>`;
+}
+VIEWS.cursos = {
+  title: 'Tus cursos',
+  tab: 'home',
+  render() {
+    if (typeof AUTH !== 'undefined' && AUTH.sb && !S.pedido) { S.pedido = true; AUTH.misCursos(); }
+    const mios = (typeof AUTH !== 'undefined' && AUTH.cursos) || [CURSO.id];
+    return `<p class="small muted" style="margin:16px 0 8px">Cada titulación es un curso con su temario, sus exámenes oficiales y tu progreso. Tu cuenta es la misma en todos: cuando termines uno, sigues con el siguiente.</p>
+${catalogoHtml(mios)}`;
+  },
+};
+ACT.cursoAbrir = d => cambiaCurso(d.k);
+ACT.cursoInfo = d => {
+  const c = CURSOS_WEB.find(x => x.id === d.k) || {};
+  confirmBox({ title: 'Inscribirte en el ' + (c.siglas || ''), text: 'Muy pronto podrás inscribirte y pagar desde la app. Mientras tanto, escríbenos por Instagram (@rumboalexamen) y te lo activamos en tu cuenta.', ok: 'Abrir Instagram', cancel: 'Cerrar' },
+    () => window.open('https://www.instagram.com/rumboalexamen/', '_blank', 'noopener'));
 };
 
 /* ===== Cuentas (solo versión web): registro con verificación del correo y progreso en la nube ===== */
 const IG_ACCESO = `<div class="ig-acceso"><p>¿Aún no tienes acceso?</p><a class="btn-ig" href="https://www.instagram.com/rumboalexamen/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Pídelo en Instagram</a></div>`;
+function borrarLocal() { try { Object.keys(localStorage).filter(k => /^rumbo-[a-z]+-v1$/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) { /* sin almacenamiento */ } }
 const AUTH = {
   dev: (() => {
     // identificador de este navegador: con él se impide tener la cuenta abierta en dos dispositivos a la vez
@@ -2298,7 +2337,7 @@ const AUTH = {
     try { const { data, error } = await this.sb.rpc('tengo_acceso'); if (!error && data === false) activo = false; } catch (e) { /* sin conexión */ }
     if (!activo) {
       try { await this.sb.auth.signOut(); } catch (e) { /* sin conexión */ }
-      try { localStorage.removeItem(Store.K); } catch (e) { /* sin almacenamiento */ }
+      borrarLocal();
       await PPERC.clear();
       this.paint('Sin acceso', `<p>La cuenta <b>${esc(user.email || '')}</b> no tiene el acceso activo.</p><p class="small muted">Para conseguir o renovar tu acceso, escríbenos por Instagram.</p>${IG_ACCESO}<p class="auth-alt"><button class="link" data-auth-step="login">Entrar con otra cuenta</button></p>`);
       return false;
@@ -2323,9 +2362,10 @@ const AUTH = {
     if (window.PPER_DATA_VERSION) { this.actualizaContenido(); return true; }
     this.paint('Preparando el temario', '<p>Un momento: estamos descargando el temario en este dispositivo. Solo pasa la primera vez.</p>');
     try {
-      const { data, error } = await this.sb.from('contenido').select('version, datos').eq('id', 'pper').maybeSingle();
-      if (error || !data) throw error || new Error('sin temario');
-      await PPERC.put({ version: data.version, datos: data.datos });
+      const { data, error } = await this.sb.from('contenido').select('version, datos').eq('id', CURSO.id).maybeSingle();
+      if (error) throw error;
+      if (!data) return this.sinCurso();
+      await PPERC.put({ version: data.version, datos: data.datos }, CURSO.id);
       location.reload();
     } catch (e) {
       this.paint('Sin conexión', '<p>Para descargar el temario la primera vez necesitas conexión a internet. Después la app funciona sin cobertura.</p><button class="btn wide" data-auth-do="recargar">Reintentar</button>');
@@ -2334,11 +2374,32 @@ const AUTH = {
   },
   async actualizaContenido() {
     try {
-      const { data } = await this.sb.from('contenido').select('version').eq('id', 'pper').maybeSingle();
+      this.misCursos();
+      const { data } = await this.sb.from('contenido').select('version').eq('id', CURSO.id).maybeSingle();
       if (!data || data.version === window.PPER_DATA_VERSION) return;
-      const full = await this.sb.from('contenido').select('version, datos').eq('id', 'pper').maybeSingle();
-      if (full.data) await PPERC.put({ version: full.data.version, datos: full.data.datos }); // se estrena al volver a abrir la app
+      const full = await this.sb.from('contenido').select('version, datos').eq('id', CURSO.id).maybeSingle();
+      if (full.data) await PPERC.put({ version: full.data.version, datos: full.data.datos }, CURSO.id); // se estrena al volver a abrir la app
     } catch (e) { /* sin conexión: se mira la próxima vez */ }
+  },
+  /* cursos de la cuenta (se guardan para verlos sin conexión) */
+  cursos: (() => { try { return JSON.parse(localStorage.getItem('rumbo-cursos') || 'null'); } catch (e) { return null; } })(),
+  async misCursos() {
+    try {
+      const { data, error } = await this.sb.rpc('mis_cursos');
+      if (error) return this.cursos;
+      this.cursos = data || [];
+      try { localStorage.setItem('rumbo-cursos', JSON.stringify(this.cursos)); } catch (e) { /* sin almacenamiento */ }
+      if (cur && typeof cur === 'function' && P && cur().v === 'cursos') rerender();
+    } catch (e) { /* sin conexión */ }
+    return this.cursos;
+  },
+  /* el curso elegido no es de esta cuenta: se abre otro suyo o se le enseña el catálogo */
+  async sinCurso() {
+    const mios = (await this.misCursos()) || [];
+    const otro = mios.find(c => c !== CURSO.id && CURSOS_WEB.some(x => x.id === c));
+    if (otro) { cambiaCurso(otro); return false; }
+    this.paint('Elige tu curso', `<p>Tu cuenta todavía no tiene ningún curso${CURSO.id ? ` (ni el ${esc(CURSO.siglas)})` : ''}.</p>${catalogoHtml(mios)}`);
+    return false;
   },
   /* mientras la app está en pantalla avisa cada minuto de que la sesión sigue abierta; al ocultarla, la libera */
   vigilar() {
@@ -2386,7 +2447,7 @@ const AUTH = {
   },
   pintaBloqueo() {
     const msg = (this.err ? `<p class="auth-err" role="alert">${esc(this.err)}</p>` : '');
-    this.paint('Cuenta abierta en otro dispositivo', `<p>La cuenta <b>${esc(this.email)}</b> está abierta ahora mismo en otro móvil u ordenador.</p><p>Rumbo al PPER se puede usar en cualquier dispositivo, pero <b>no en dos a la vez</b>.</p><p class="small muted">Ciérrala en el otro dispositivo (o déjala en segundo plano) y pulsa «Reintentar». Tu progreso está guardado en tu cuenta.</p>${msg}<button class="btn wide" data-auth-do="reintentar">Reintentar</button><p class="auth-alt"><button class="link" data-auth-do="salir">Entrar con otra cuenta</button></p>`);
+    this.paint('Cuenta abierta en otro dispositivo', `<p>La cuenta <b>${esc(this.email)}</b> está abierta ahora mismo en otro móvil u ordenador.</p><p>La app se puede usar en cualquier dispositivo, pero <b>no en dos a la vez</b>.</p><p class="small muted">Ciérrala en el otro dispositivo (o déjala en segundo plano) y pulsa «Reintentar». Tu progreso está guardado en tu cuenta.</p>${msg}<button class="btn wide" data-auth-do="reintentar">Reintentar</button><p class="auth-alt"><button class="link" data-auth-do="salir">Entrar con otra cuenta</button></p>`);
   },
   async reintentar() {
     try {
@@ -2404,7 +2465,8 @@ const AUTH = {
       try { await this.sb.rpc('liberar_sesion', { d: this.dev }); } catch (e) { /* sin conexión */ }
       await this.sb.auth.signOut();
     } catch (e) { /* sin conexión */ }
-    try { localStorage.removeItem(Store.K); } catch (e) { /* sin almacenamiento */ }
+    borrarLocal();
+    try { localStorage.removeItem('rumbo-cursos'); } catch (e) { /* */ }
     await PPERC.clear();
     location.reload();
   },
@@ -2412,7 +2474,7 @@ const AUTH = {
     document.body.classList.add('locked');
     document.getElementById('top').innerHTML = '';
     document.getElementById('tabs').innerHTML = '';
-    document.getElementById('view').innerHTML = `<section class="auth"><div class="auth-head">${ICONS.rose}<h1>Rumbo al PPER</h1><p class="muted">App de estudio del examen de Patrón Profesional de Embarcaciones de Recreo</p></div><div class="panel"><h2>${title}</h2>${html}</div></section>`;
+    document.getElementById('view').innerHTML = `<section class="auth"><div class="auth-head">${ICONS.rose}<h1>Rumbo al examen</h1><p class="muted">App de estudio de las titulaciones náuticas de recreo</p></div><div class="panel"><h2>${title}</h2>${html}</div></section>`;
   },
   form() {
     const e = esc(this.email), msg = (this.err ? `<p class="auth-err" role="alert">${esc(this.err)}</p>` : '') + (this.err && this.sinAcceso ? IG_ACCESO : '') + (this.info ? `<p class="auth-info" role="status">${esc(this.info)}</p>` : '');
@@ -2473,7 +2535,7 @@ ${msg}<button class="btn wide" ${dis}>${this.busy ? 'Guardando…' : 'Guardar y 
     else if (kind === 'signup') {
       const pass = v('pass');
       const { ok, data } = await this.call({ action: 'signup', name: v('name').trim(), email: this.email, password: pass });
-      if (!ok) { this.sinAcceso = !!data.sinAcceso; this.err = data.sinAcceso ? 'Este correo no tiene acceso. Rumbo al PPER es solo para alumnos.' : (data.error || 'No se ha podido crear la cuenta. Inténtalo de nuevo.'); }
+      if (!ok) { this.sinAcceso = !!data.sinAcceso; this.err = data.sinAcceso ? 'Este correo no tiene acceso. Rumbo al examen es solo para alumnos.' : (data.error || 'No se ha podido crear la cuenta. Inténtalo de nuevo.'); }
       else if (data.verify) { this.pass = pass; this.step = 'code'; }
       else done = await this.signIn(this.email, pass);
     } else if (kind === 'code') {
@@ -2493,13 +2555,16 @@ ${msg}<button class="btn wide" ${dis}>${this.busy ? 'Guardando…' : 'Guardar y 
   },
   /* progreso en la tabla «progreso» (cada usuario solo ve su fila) */
   async pull() {
-    const { data, error } = await this.sb.from('progreso').select('p, ts').eq('user_id', this.user.id).maybeSingle();
+    const q = CURSO.id === 'pper' ? this.sb.from('progreso').select('p, ts') : this.sb.from('progreso_cursos').select('p, ts').eq('curso', CURSO.id);
+    const { data, error } = await q.eq('user_id', this.user.id).maybeSingle();
     if (error) throw error;
     return data;
   },
   async push(p) {
     const days = Object.keys(p.days || {}).length;
-    const { error } = await this.sb.from('progreso').upsert({
+    const tabla = CURSO.id === 'pper' ? 'progreso' : 'progreso_cursos';
+    const { error } = await this.sb.from(tabla).upsert({
+      ...(CURSO.id === 'pper' ? {} : { curso: CURSO.id }),
       user_id: this.user.id, p: JSON.stringify(p), ts: p.ts, millas: p.xp || 0,
       respuestas: (p.st && p.st.ans) || 0, aciertos: (p.st && p.st.ok) || 0, dias: days,
       simulacros: (p.sims || []).length, actualizado: new Date().toISOString(), dispositivo: this.dev,
@@ -2520,7 +2585,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-auth-do="reintentar"]')) { e.preventDefault(); AUTH.reintentar(); return; }
   if (e.target.closest('[data-auth-do="salir"]')) {
     e.preventDefault();
-    (async () => { try { await AUTH.sb.auth.signOut({ scope: 'local' }); } catch (x) { /* sin conexión */ } try { localStorage.removeItem(Store.K); } catch (x) { /* */ } await PPERC.clear(); location.reload(); })();
+    (async () => { try { await AUTH.sb.auth.signOut({ scope: 'local' }); } catch (x) { /* sin conexión */ } borrarLocal(); await PPERC.clear(); location.reload(); })();
     return;
   }
   const d = e.target.closest('[data-auth-do="resend"]');
@@ -2560,15 +2625,18 @@ window.PPERC = (function () {
   function open() { return new Promise(function (ok, ko) { var r = indexedDB.open(DB, 1); r.onupgradeneeded = function () { r.result.createObjectStore(ST); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; }); }
   function tx(mode, fn) { return open().then(function (db) { return new Promise(function (ok, ko) { var t = db.transaction(ST, mode); var req = fn(t.objectStore(ST)); t.oncomplete = function () { ok(req && req.result); }; t.onerror = function () { ko(t.error); }; t.onabort = function () { ko(t.error); }; }); }); }
   return {
-    get: function () { return tx('readonly', function (s) { return s.get('pper'); }).catch(function () { return null; }); },
-    put: function (v) { return tx('readwrite', function (s) { return s.put(v, 'pper'); }); },
-    clear: function () { return tx('readwrite', function (s) { return s.delete('pper'); }).catch(function () {}); }
+    get: function (id) { return tx('readonly', function (s) { return s.get(id); }).catch(function () { return null; }); },
+    put: function (v, id) { return tx('readwrite', function (s) { return s.put(v, id); }); },
+    clear: function () { return tx('readwrite', function (s) { return s.clear(); }).catch(function () {}); }
   };
 })();
 (function () {
-  var STUB = {"version":"2026.11.24","exam":{"name":"Primera convocatoria de 2027","approx":true,"date":"2027-04-17","enrolFrom":"2027-03-01","enrolTo":"2027-03-15","place":"Madrid (lugar por confirmar)","prev":"En 2026 fue el sábado 18 de abril, con matrícula del 1 al 15 de marzo; la segunda, el 21 de noviembre.","questions":30,"options":4,"minutes":60,"pass":18},"topics":[],"questions":[],"replicas":[],"claves":[],"repeats":[]};
+  var STUBS = {"pnb":{"curso":{"id":"pnb","siglas":"PNB","nombre":"Patrón para Navegación Básica","app":"Rumbo al PNB"},"version":"2026-11-26","exam":{"name":"Primera convocatoria de 2027 (Andalucía)","approx":true,"date":"2027-03-13","enrolFrom":"2027-01-15","enrolTo":"2027-02-12","place":"Según tu comunidad (en Andalucía, Málaga, Sevilla, Cádiz y otras capitales)","prev":"En Andalucía suele haber tres convocatorias al año (marzo, junio y otoño); las fechas salen en el BOJA a principios de año.","questions":27,"options":4,"minutes":45,"pass":17,"units":[{"n":"UT1 · Nomenclatura náutica","q":4,"max":null},{"n":"UT2 · Elementos de amarre y fondeo","q":2,"max":null},{"n":"UT3 · Seguridad","q":4,"max":null},{"n":"UT4 · Legislación","q":2,"max":null},{"n":"UT5 · Balizamiento","q":5,"max":2},{"n":"UT6 · Reglamento (RIPA)","q":10,"max":5}],"limits":[{"n":"Balizamiento","ts":[5],"max":2},{"n":"Reglamento","ts":[6,7,8],"max":5}]},"topics":[],"questions":[],"replicas":[],"claves":[],"repeats":[]},"per":{"curso":{"id":"per","siglas":"PER","nombre":"Patrón de Embarcaciones de Recreo","app":"Rumbo al PER"},"version":"2026-11-30","exam":{"name":"Primera convocatoria de 2027 (Andalucía)","approx":true,"date":"2027-03-13","enrolFrom":"2027-01-15","enrolTo":"2027-02-12","place":"Según tu comunidad (en Andalucía, Málaga, Sevilla, Cádiz y otras capitales)","prev":"En Andalucía suele haber tres convocatorias al año (marzo, junio y otoño); las fechas salen en el BOJA a principios de año.","questions":45,"options":4,"minutes":90,"pass":32,"units":[{"n":"UT1 · Nomenclatura náutica","q":4,"max":null},{"n":"UT2 · Elementos de amarre y fondeo","q":2,"max":null},{"n":"UT3 · Seguridad","q":4,"max":null},{"n":"UT4 · Legislación","q":2,"max":null},{"n":"UT5 · Balizamiento","q":5,"max":2},{"n":"UT6 · Reglamento (RIPA)","q":10,"max":5},{"n":"UT7 · Maniobra","q":2,"max":null},{"n":"UT8 · Emergencias en la mar","q":3,"max":null},{"n":"UT9 · Meteorología","q":4,"max":null},{"n":"UT10 · Teoría de navegación","q":5,"max":null},{"n":"UT11 · Carta de navegación","q":4,"max":2}],"limits":[{"n":"Balizamiento","ts":[5],"max":2},{"n":"Reglamento","ts":[6,7,8],"max":5},{"n":"Carta de navegación","ts":[13],"max":2}]},"topics":[],"questions":[],"replicas":[],"claves":[],"repeats":[]},"pper":{"curso":{"id":"pper","siglas":"PPER","nombre":"Patrón Profesional de Embarcaciones de Recreo","app":"Rumbo al PPER","storeKey":"rumbo-pper-v1"},"version":"2026.11.24","exam":{"name":"Primera convocatoria de 2027","approx":true,"date":"2027-04-17","enrolFrom":"2027-03-01","enrolTo":"2027-03-15","place":"Madrid (lugar por confirmar)","prev":"En 2026 fue el sábado 18 de abril, con matrícula del 1 al 15 de marzo; la segunda, el 21 de noviembre.","questions":30,"options":4,"minutes":60,"pass":18},"topics":[],"questions":[],"replicas":[],"claves":[],"repeats":[]}};
+  var id = 'pper';
+  try { id = localStorage.getItem('rumbo-curso') || 'pper'; } catch (e) { /* sin almacenamiento */ }
+  if (!STUBS[id]) id = 'pper';
   function run(d, v) { window.PPER_DATA = d; window.PPER_DATA_VERSION = v || null; var s = document.createElement('script'); s.textContent = document.getElementById('pper-app').textContent; document.body.appendChild(s); }
-  window.PPERC.get().then(function (c) { var d = null; try { d = c && c.datos ? JSON.parse(c.datos) : null; } catch (e) { d = null; } run(d || STUB, d ? c.version : null); }, function () { run(STUB, null); });
+  window.PPERC.get(id).then(function (c) { var d = null; try { d = c && c.datos ? JSON.parse(c.datos) : null; } catch (e) { d = null; } if (d && (!d.curso || d.curso.id !== id)) d = null; /* temario de antes de los cursos: se vuelve a descargar */ run(d || STUBS[id], d ? c.version : null); }, function () { run(STUBS[id], null); });
 })();
 </script>
 <script>
