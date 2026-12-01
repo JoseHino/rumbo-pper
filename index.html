@@ -2273,6 +2273,8 @@ function catalogoHtml(mios) {
     let btn;
     if (activo) btn = '<span class="tag">Estás aquí</span>';
     else if (mio && c.estado === 'activo') btn = `<button class="btn" data-act="cursoAbrir" data-k="${c.id}">Abrir</button>`;
+    // inscrito en un curso aún en preparación (revisión antes de abrirlo a todos): puede entrar
+    else if (mio) btn = `<button class="btn ghost" data-act="cursoAbrir" data-k="${c.id}">Abrir · en preparación</button>`;
     else if (c.estado !== 'activo') btn = `<span class="tag off">${mio ? 'Inscrito · ' : ''}En preparación</span>`;
     else btn = `<button class="btn ghost" data-act="cursoInfo" data-k="${c.id}">Inscribirme</button>`;
     return `<div class="curso ${activo ? 'on' : ''}"><span class="sig">${esc(c.siglas)}</span><span class="grow"><b>${esc(c.nombre)}</b><span class="small muted">${esc(c.desc || '')}${sig ? ` Después: ${esc(sig.siglas)}.` : ''}</span></span>${btn}</div>`;
